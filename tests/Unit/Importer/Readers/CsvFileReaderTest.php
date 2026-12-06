@@ -1,24 +1,13 @@
 <?php
 
-namespace Tests\Unit;
+namespace Tests\Unit\Importer\Readers;
 
-use App\Helpers\DataImporter;
 use App\Importer\Exceptions\SourceFileException;
 use App\Importer\Readers\CsvFileReader;
-use App\Models\Category;
 use PHPUnit\Framework\TestCase;
 
-class DataImporterTest extends TestCase
+class CsvFileReaderTest extends TestCase
 {
-
-    public function test_current_status_returns_status_from_constructor(): void
-    {
-
-        $data = DataImporter::from('../../database/initialization/categories.csv')->getDataForModel(Category::class);
-        $this->assertNotEmpty($data);
-
-    }
-
     public function test_csv_file_reader_uses_header_as_keys(): void
     {
         $path = tempnam(sys_get_temp_dir(), 'csv');
@@ -38,5 +27,4 @@ class DataImporterTest extends TestCase
         $this->expectException(SourceFileException::class);
         CsvFileReader::open('../../database/initialization/categories2.csv');
     }
-
 }
