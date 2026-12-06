@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Importer;
+namespace App\Importer\Factories;
 
 use App\Importer\Exceptions\FileFormatException;
+use App\Importer\Readers\CsvFileReader;
+use App\Importer\Readers\TabularReader;
 
 class ExtensionReaderFactory implements TabularReaderFactory
 {

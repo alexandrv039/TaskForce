@@ -3,8 +3,8 @@
 namespace Tests\Unit;
 
 use App\Helpers\DataImporter;
-use App\Importer\CsvFileReader;
 use App\Importer\Exceptions\SourceFileException;
+use App\Importer\Readers\CsvFileReader;
 use App\Models\Category;
 use PHPUnit\Framework\TestCase;
 

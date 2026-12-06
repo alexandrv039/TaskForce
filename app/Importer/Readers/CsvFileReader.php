@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Importer;
+namespace App\Importer\Readers;
 
 use App\Importer\Exceptions\SourceFileException;
 use SplFileObject;

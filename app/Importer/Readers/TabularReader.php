@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Importer;
+namespace App\Importer\Readers;
 
-interface TabularReader
+interface TabularReader extends \IteratorAggregate
 {
     public function columns(): array;
 

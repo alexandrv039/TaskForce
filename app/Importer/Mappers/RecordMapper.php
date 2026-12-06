@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Importer;
+namespace App\Importer\Mappers;
 
 interface RecordMapper
 {

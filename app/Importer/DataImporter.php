@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Importer;
 
+use App\Importer\Factories\TabularReaderFactory;
+use App\Importer\Mappers\RecordMapper;
 use Illuminate\Database\Eloquent\Model;
 
 /**
