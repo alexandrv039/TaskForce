@@ -2,19 +2,10 @@
 
 namespace Tests\Unit;
 
-use App\Actions\ActionCancel;
-use App\Actions\ActionComplete;
-use App\Actions\ActionReject;
-use App\Actions\ActionRespond;
-use App\Actions\ActionStart;
-use App\Enums\TaskStatuses;
-use App\Exceptions\StatusActionException;
 use App\Helpers\DataImporter;
 use App\Importer\CsvFileReader;
-use App\Importer\TabularReader;
+use App\Importer\Exceptions\SourceFileException;
 use App\Models\Category;
-use App\Service\TaskService;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class DataImporterTest extends TestCase
@@ -28,14 +19,24 @@ class DataImporterTest extends TestCase
 
     }
 
-    public function test_csv_file_reader_open()
+    public function test_csv_file_reader_uses_header_as_keys(): void
     {
-        $fileReader = CsvFileReader::open('../../database/initialization/categories.csv');
-        $this->assertInstanceOf(TabularReader::class, $fileReader);
-        $this->assertIsArray($fileReader->columns());
-        $this->assertInstanceOf(\Iterator::class, $fileReader->getIterator());
+        $path = tempnam(sys_get_temp_dir(), 'csv');
+        file_put_contents($path, "name,icon\nКурьерские услуги,courier\nУборка,clean\n");
+
+        $reader = CsvFileReader::open($path);
+
+        $this->assertSame(['name', 'icon'], $reader->columns());
+        $this->assertSame([
+            ['name' => 'Курьерские услуги', 'icon' => 'courier'],
+            ['name' => 'Уборка', 'icon' => 'clean'],
+        ], iterator_to_array($reader->getIterator()));
     }
 
-
+    public function test_csv_file_reader_open_not_exists()
+    {
+        $this->expectException(SourceFileException::class);
+        CsvFileReader::open('../../database/initialization/categories2.csv');
+    }
 
 }

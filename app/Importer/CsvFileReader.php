@@ -3,7 +3,6 @@
 namespace App\Importer;
 
 use App\Importer\Exceptions\SourceFileException;
-use Illuminate\Support\Collection;
 use SplFileObject;
 
 class CsvFileReader implements TabularReader
@@ -11,6 +10,7 @@ class CsvFileReader implements TabularReader
 
     private \SplFileObject $file;
     private array $columns;
+    private const string SEPARATOR = ',';
 
     private function __construct(\SplFileObject $file, array $columns)
     {
@@ -26,6 +26,13 @@ class CsvFileReader implements TabularReader
             throw new SourceFileException(message: $path, code: $e->getCode(), previous: $e);
         }
 
+        $file->setFlags(
+            SplFileObject::READ_CSV
+            | SplFileObject::READ_AHEAD
+            | SplFileObject::SKIP_EMPTY
+            | SplFileObject::DROP_NEW_LINE
+        );
+
         $columns = $file->fgetcsv();
 
         return new self($file, $columns);
@@ -39,8 +46,8 @@ class CsvFileReader implements TabularReader
     public function getIterator(): \Iterator
     {
         while (!$this->file->eof()) {
-            $string = $this->file->fgetcsv();
-            yield array_combine($this->columns, explode(',', $string));
+            $row = $this->file->fgetcsv(self::SEPARATOR);
+            yield array_combine($this->columns, $row);
         }
     }
 }
