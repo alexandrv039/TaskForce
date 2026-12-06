@@ -38,9 +38,11 @@ class CsvFileReader implements TabularReader
         if (!$columns) {
             throw new FileFormatException(message: $path);
         }
-        if (array_search('', $columns, true)) {
-            throw new FileFormatException(message: $path);
-        };
+        foreach ($columns as $column) {
+            if (!is_string($column) || $column === '') {
+                throw new FileFormatException(message: $path);
+            }
+        }
 
         return new self($file, $columns);
     }
