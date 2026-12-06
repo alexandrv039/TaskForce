@@ -2,6 +2,7 @@
 
 namespace App\Importer\Readers;
 
+use App\Importer\Exceptions\FileFormatException;
 use App\Importer\Exceptions\SourceFileException;
 use SplFileObject;
 
@@ -34,6 +35,9 @@ class CsvFileReader implements TabularReader
         );
 
         $columns = $file->fgetcsv();
+        if (!$columns) {
+            throw new FileFormatException(message: $path);
+        }
 
         return new self($file, $columns);
     }

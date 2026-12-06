@@ -2,6 +2,7 @@
 
 namespace App\Importer\Readers;
 
+use App\Importer\Exceptions\FileFormatException;
 use App\Importer\Exceptions\SourceFileException;
 
 class JsonFileReader implements TabularReader
@@ -23,6 +24,9 @@ class JsonFileReader implements TabularReader
         };
 
         $rows = json_decode($content, true);
+        if (is_null($rows)) {
+            throw new FileFormatException(message: $path);
+        }
 
         $columns = array_keys($rows[0]);
 
