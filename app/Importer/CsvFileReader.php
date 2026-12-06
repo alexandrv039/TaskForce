@@ -38,6 +38,8 @@ class CsvFileReader implements TabularReader
 
     public function getIterator(): \Iterator
     {
-        yield $this->file->fgetcsv();
+        while (!$this->file->eof()) {
+            yield $this->file->fgetcsv();
+        }
     }
 }
