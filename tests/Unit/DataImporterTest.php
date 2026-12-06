@@ -10,6 +10,8 @@ use App\Actions\ActionStart;
 use App\Enums\TaskStatuses;
 use App\Exceptions\StatusActionException;
 use App\Helpers\DataImporter;
+use App\Importer\CsvFileReader;
+use App\Importer\TabularReader;
 use App\Models\Category;
 use App\Service\TaskService;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -25,5 +27,15 @@ class DataImporterTest extends TestCase
         $this->assertNotEmpty($data);
 
     }
+
+    public function test_csv_file_reader_open()
+    {
+        $fileReader = CsvFileReader::open('../../database/initialization/categories.csv');
+        $this->assertInstanceOf(TabularReader::class, $fileReader);
+        $this->assertIsArray($fileReader->columns());
+        $this->assertInstanceOf(\Iterator::class, $fileReader->getIterator());
+    }
+
+
 
 }
